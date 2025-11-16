@@ -1,0 +1,250 @@
+/* ============================================
+   TAILWIND CSS IMPORTS
+   ============================================ */
+/* Import base Tailwind CSS framework */
+@import "tailwindcss";
+/* Import Tailwind animation utilities for transitions and keyframes */
+@import "tw-animate-css";
+
+/* ============================================
+   DARK MODE CONFIGURATION
+   ============================================ */
+/* 
+ * Custom variant for dark mode
+ * Enables dark: prefix in Tailwind classes
+ * Example: dark:bg-gray-900
+ * Works when .dark class is applied to any parent element
+ */
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   THEME VARIABLE MAPPING
+   ============================================ */
+/* 
+ * Maps CSS custom properties to Tailwind color utilities
+ * This allows us to use semantic names like bg-background, text-primary
+ * instead of hard-coded colors like bg-white or text-blue-500
+ * 
+ * Benefits:
+ * - Theme switching by changing CSS variables
+ * - Consistent colors across all components
+ * - Automatic dark mode support
+ */
+@theme inline {
+  /* Background & Foreground Colors */
+  --color-background: var(--background);          /* Main page background */
+  --color-foreground: var(--foreground);          /* Main text color */
+  
+  /* Typography */
+  --font-sans: var(--font-geist-sans);           /* Main font family (Geist Sans) */
+  --font-mono: var(--font-geist-mono);           /* Monospace font (Geist Mono) */
+  
+  /* Sidebar Colors (for navigation/admin interfaces) */
+  --color-sidebar-ring: var(--sidebar-ring);                         /* Sidebar focus ring */
+  --color-sidebar-border: var(--sidebar-border);                     /* Sidebar borders */
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground); /* Text on sidebar accent */
+  --color-sidebar-accent: var(--sidebar-accent);                     /* Sidebar accent color */
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground); /* Text on sidebar primary */
+  --color-sidebar-primary: var(--sidebar-primary);                   /* Sidebar primary color */
+  --color-sidebar-foreground: var(--sidebar-foreground);             /* Sidebar text color */
+  --color-sidebar: var(--sidebar);                                   /* Sidebar background */
+  
+  /* Chart Colors (for data visualization) */
+  --color-chart-5: var(--chart-5);  /* Chart color 5 */
+  --color-chart-4: var(--chart-4);  /* Chart color 4 */
+  --color-chart-3: var(--chart-3);  /* Chart color 3 */
+  --color-chart-2: var(--chart-2);  /* Chart color 2 */
+  --color-chart-1: var(--chart-1);  /* Chart color 1 */
+  
+  /* Form & Interactive Elements */
+  --color-ring: var(--ring);          /* Focus ring color (appears around focused elements) */
+  --color-input: var(--input);        /* Input field border/background */
+  --color-border: var(--border);      /* Standard border color */
+  
+  /* State Colors */
+  --color-destructive: var(--destructive);  /* Error/danger/delete actions (red) */
+  
+  /* Accent & Muted Colors */
+  --color-accent-foreground: var(--accent-foreground);  /* Text on accent background */
+  --color-accent: var(--accent);                        /* Accent/highlight color */
+  --color-muted-foreground: var(--muted-foreground);    /* Subtle/secondary text */
+  --color-muted: var(--muted);                          /* Subtle background color */
+  
+  /* Secondary Colors */
+  --color-secondary-foreground: var(--secondary-foreground);  /* Text on secondary background */
+  --color-secondary: var(--secondary);                        /* Secondary brand color */
+  
+  /* Primary Brand Colors */
+  --color-primary-foreground: var(--primary-foreground);  /* Text on primary background (usually white) */
+  --color-primary: var(--primary);                        /* Primary brand color (main theme color) */
+  
+  /* Popover Colors (dropdowns, tooltips, menus) */
+  --color-popover-foreground: var(--popover-foreground);  /* Text in popovers */
+  --color-popover: var(--popover);                        /* Popover background */
+  
+  /* Card Colors (content containers) */
+  --color-card-foreground: var(--card-foreground);  /* Text on cards */
+  --color-card: var(--card);                        /* Card background */
+  
+  /* Border Radius Tokens (consistent rounded corners) */
+  --radius-sm: calc(var(--radius) - 4px);  /* Small radius: 6px (10px - 4px) */
+  --radius-md: calc(var(--radius) - 2px);  /* Medium radius: 8px (10px - 2px) */
+  --radius-lg: var(--radius);              /* Large radius: 10px (base radius) */
+  --radius-xl: calc(var(--radius) + 4px);  /* Extra large radius: 14px (10px + 4px) */
+}
+
+/* ============================================
+   LIGHT MODE THEME (DEFAULT)
+   ============================================ */
+/* 
+ * Root theme variables for light mode
+ * Uses OKLCH color space for better perceptual uniformity
+ * Format: oklch(lightness chroma hue)
+ * - Lightness: 0 (black) to 1 (white)
+ * - Chroma: 0 (gray) to ~0.4 (vibrant)
+ * - Hue: 0-360 degrees (color wheel)
+ */
+:root {
+  /* Base border radius for the entire design system */
+  --radius: 0.625rem;  /* 10px - used as base for all radius calculations */
+  
+  /* Main Background & Text */
+  --background: oklch(1 0 0);           /* Pure white background */
+  --foreground: oklch(0.145 0 0);       /* Almost black text (very dark gray) */
+  
+  /* Card Component Colors */
+  --card: oklch(1 0 0);                 /* White card background */
+  --card-foreground: oklch(0.145 0 0);  /* Dark text on cards */
+  
+  /* Popover/Dropdown Colors */
+  --popover: oklch(1 0 0);                 /* White popover background */
+  --popover-foreground: oklch(0.145 0 0);  /* Dark text in popovers */
+  
+  /* Primary Brand Color (Purple/Blue) */
+  --primary: oklch(43.392% 0.125 280.423);  /* Vibrant purple-blue (main brand color) */
+  --primary-foreground: oklch(0.985 0 0);   /* White text on primary color */
+  
+  /* Secondary Colors */
+  --secondary: oklch(0.97 0 0);           /* Very light gray background */
+  --secondary-foreground: oklch(0.205 0 0); /* Dark text on secondary */
+  
+  /* Muted/Subtle Colors */
+  --muted: oklch(0.97 0 0);                /* Light gray for subtle backgrounds */
+  --muted-foreground: oklch(0.556 0 0);    /* Medium gray for secondary text */
+  
+  /* Accent Colors */
+  --accent: oklch(0.97 0 0);              /* Light gray accent background */
+  --accent-foreground: oklch(0.205 0 0);  /* Dark text on accent */
+  
+  /* Destructive/Error State */
+  --destructive: oklch(0.577 0.245 27.325);  /* Red color for errors/warnings */
+  
+  /* Borders & Inputs */
+  --border: oklch(0.922 0 0);  /* Light gray for borders */
+  --input: oklch(0.922 0 0);   /* Light gray for input borders */
+  --ring: oklch(0.708 0 0);    /* Medium gray for focus rings */
+  
+  /* Chart Colors (for data visualization) */
+  --chart-1: oklch(0.646 0.222 41.116);   /* Orange */
+  --chart-2: oklch(0.6 0.118 184.704);    /* Cyan/Blue */
+  --chart-3: oklch(0.398 0.07 227.392);   /* Dark Blue */
+  --chart-4: oklch(0.828 0.189 84.429);   /* Yellow/Green */
+  --chart-5: oklch(0.769 0.188 70.08);    /* Yellow */
+  
+  /* Sidebar Colors (for admin/navigation interfaces) */
+  --sidebar: oklch(0.985 0 0);                      /* Almost white sidebar background */
+  --sidebar-foreground: oklch(0.145 0 0);           /* Dark text in sidebar */
+  --sidebar-primary: oklch(0.205 0 0);              /* Dark primary color for sidebar */
+  --sidebar-primary-foreground: oklch(0.985 0 0);   /* Light text on sidebar primary */
+  --sidebar-accent: oklch(0.97 0 0);                /* Light accent in sidebar */
+  --sidebar-accent-foreground: oklch(0.205 0 0);    /* Dark text on sidebar accent */
+  --sidebar-border: oklch(0.922 0 0);               /* Light border in sidebar */
+  --sidebar-ring: oklch(0.708 0 0);                 /* Focus ring in sidebar */
+}
+
+/* ============================================
+   DARK MODE THEME
+   ============================================ */
+/* 
+ * Dark mode color overrides
+ * Applied when .dark class is on html or body element
+ * Colors are inverted - dark backgrounds, light text
+ */
+.dark {
+  /* Main Background & Text - Inverted for dark mode */
+  --background: oklch(0.145 0 0);       /* Very dark background (almost black) */
+  --foreground: oklch(0.985 0 0);       /* Almost white text */
+  
+  /* Card Component Colors */
+  --card: oklch(0.205 0 0);             /* Dark gray card background */
+  --card-foreground: oklch(0.985 0 0);  /* White text on cards */
+  
+  /* Popover/Dropdown Colors */
+  --popover: oklch(0.205 0 0);             /* Dark popover background */
+  --popover-foreground: oklch(0.985 0 0);  /* Light text in popovers */
+  
+  /* Primary Brand Color - Lighter for dark mode */
+  --primary: oklch(0.922 0 0);           /* Light gray (inverted from purple) */
+  --primary-foreground: oklch(0.205 0 0); /* Dark text on primary */
+  
+  /* Secondary Colors */
+  --secondary: oklch(0.269 0 0);          /* Dark gray background */
+  --secondary-foreground: oklch(0.985 0 0); /* Light text on secondary */
+  
+  /* Muted/Subtle Colors */
+  --muted: oklch(0.269 0 0);              /* Dark gray for subtle backgrounds */
+  --muted-foreground: oklch(0.708 0 0);   /* Medium gray for secondary text */
+  
+  /* Accent Colors */
+  --accent: oklch(0.269 0 0);             /* Dark accent background */
+  --accent-foreground: oklch(0.985 0 0);  /* Light text on accent */
+  
+  /* Destructive/Error State */
+  --destructive: oklch(0.704 0.191 22.216);  /* Brighter red for dark mode */
+  
+  /* Borders & Inputs - More transparent in dark mode */
+  --border: oklch(1 0 0 / 10%);   /* 10% opacity white borders */
+  --input: oklch(1 0 0 / 15%);    /* 15% opacity white input borders */
+  --ring: oklch(0.556 0 0);       /* Medium gray focus rings */
+  
+  /* Chart Colors - Adjusted for dark mode visibility */
+  --chart-1: oklch(0.488 0.243 264.376);  /* Purple/Blue */
+  --chart-2: oklch(0.696 0.17 162.48);    /* Teal/Cyan */
+  --chart-3: oklch(0.769 0.188 70.08);    /* Yellow */
+  --chart-4: oklch(0.627 0.265 303.9);    /* Pink/Purple */
+  --chart-5: oklch(0.645 0.246 16.439);   /* Orange/Red */
+  
+  /* Sidebar Colors - Dark theme */
+  --sidebar: oklch(0.205 0 0);                      /* Dark sidebar background */
+  --sidebar-foreground: oklch(0.985 0 0);           /* Light text in sidebar */
+  --sidebar-primary: oklch(0.488 0.243 264.376);    /* Purple primary in sidebar */
+  --sidebar-primary-foreground: oklch(0.985 0 0);   /* Light text on sidebar primary */
+  --sidebar-accent: oklch(0.269 0 0);               /* Dark accent in sidebar */
+  --sidebar-accent-foreground: oklch(0.985 0 0);    /* Light text on sidebar accent */
+  --sidebar-border: oklch(1 0 0 / 10%);             /* Transparent border in sidebar */
+  --sidebar-ring: oklch(0.556 0 0);                 /* Focus ring in sidebar */
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+/* 
+ * Global base styles applied to all elements
+ * Uses Tailwind's @layer directive for proper CSS organization
+ */
+@layer base {
+  /* Apply to all elements */
+  * {
+    @apply border-border outline-ring/50;  /* Consistent borders and focus outlines */
+  }
+  
+  /* Smooth scrolling for anchor links */
+  html {
+    scroll-behavior: smooth;  /* Smooth scroll when clicking on #links */
+  }
+  
+  /* Body defaults - applies theme colors */
+  body {
+    @apply bg-background text-foreground;  /* Uses theme background and text colors */
+  }
+}
